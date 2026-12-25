@@ -1,0 +1,24 @@
+{
+  "version": 0,
+  "name": "notes-to-reminders",
+  "description": "Many minds, one pair of hands. Eyes reads the open note, three thinkers say which lines are to-dos, you approve the list, and only then do hands add it to Reminders. A checker looks at the screen again.",
+  "budget": {"thoughts": 3},
+  "neurons": [
+    {"id": "start", "description": "Where a run begins: { thinkers }, one command each.", "source": true},
+    {"id": "eyes", "description": "Reads the note that is open in Notes. It can only look.", "serve": ["node", "stage.mjs", "eyes"], "env": ["HOME", "USER", "TMPDIR", "SKYFALL_MCP"], "timeout": 60000, "cost": {"thoughts": 0}},
+    {"id": "thinker", "description": "Says which lines are to-dos. It never sees the Mac.", "serve": ["node", "stage.mjs", "thinker"], "env": ["HOME", "USER", "TMPDIR", "CLAUDE_CONFIG_DIR", "CODEX_HOME", "ANTHROPIC_API_KEY", "OPENAI_API_KEY"], "count": 3, "timeout": 300000, "cost": {"thoughts": 1}},
+    {"id": "agree", "description": "Keeps the lines that two of three chose.", "serve": ["node", "stage.mjs", "agree"], "threshold": 3, "within": 600000, "cost": {"thoughts": 0}},
+    {"id": "you", "description": "Add these to Reminders? You can change the list first, one to-do to a line.", "human": true, "timeout": 3600000, "cost": {"thoughts": 0}},
+    {"id": "hands", "description": "Adds each to-do, one step at a time. The only one that can type.", "serve": ["node", "stage.mjs", "hands"], "env": ["HOME", "USER", "TMPDIR", "SKYFALL_MCP"], "effect": true, "timeout": 3600000, "cost": {"thoughts": 0}},
+    {"id": "checker", "description": "Looks at Reminders again, and says what is really there.", "serve": ["node", "stage.mjs", "checker"], "env": ["HOME", "USER", "TMPDIR", "SKYFALL_MCP"], "timeout": 120000, "cost": {"thoughts": 0}}
+  ],
+  "links": [
+    {"from": "start", "to": "eyes"},
+    {"from": "eyes", "to": "thinker", "group": true},
+    {"from": "thinker", "to": "agree", "group": true},
+    {"from": "agree", "to": "you"},
+    {"from": "agree", "to": "checker"},
+    {"from": "you", "to": "hands"},
+    {"from": "hands", "to": "checker"}
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "agent-neuron-skyfall",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Many minds, one pair of hands: an agent-neuron network that reads and works Mac apps through Skyfall. Mac only.",
+  "license": "MIT",
+  "type": "module",
+  "os": ["darwin"],
+  "engines": { "node": ">=22" },
+  "bin": { "skyfall-notes": "bin/notes.mjs" },
+  "scripts": {
+    "check": "node --test --test-timeout=30000 test/*.test.mjs",
+    "demo": "node bin/demo.mjs"
+  }
+}
