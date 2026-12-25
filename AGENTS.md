@@ -8,3 +8,4 @@ A Mac-only network that works apps through Skyfall. Read [README.md](README.md) 
 - A thinker names lines. Don't let one write the words that are typed.
 - Never say it works with the real app before it has. `test/mac.mjs` is a guess at one.
 - Use made-up data in tests and examples.
+- The picture is drawn by `node scripts/picture.mjs` (needs Chrome). Change it with the network, never by hand.
